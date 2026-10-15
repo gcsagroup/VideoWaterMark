@@ -1,0 +1,37 @@
+# Independent fine-tune; does not alter Pipeline/config.yaml.
+checkpoint: /home/makomiki/VideoWaterMark/output/shot_v4_cached512_20260928_r2_epoch035_fulltest_20260930/weights.pt
+run_dir: /home/makomiki/VideoWaterMark/output/shot_v4_multidomain_ft_20261010
+datasets:
+  sfv_hdr: /home/makomiki/DataSet/SFV+HDR Dataset
+  hunyuan_i2v: /home/makomiki/DataSet/hunyuan_i2v
+  reds: /home/makomiki/DataSet/REDS Video Dataset
+  synthesis: /home/makomiki/DataSet/Synthesis Video Dataset
+scene:
+  detector: adaptive
+  threshold: 27.0
+  adaptive_threshold: 3.0
+  min_content_val: 15.0
+  window_width: 2
+  min_scene_len: 1
+  downscale: 2
+embedding:
+  min_frames: 50
+  max_frames: 200
+  multiple_per_long_shot: true
+  embed_tail: true
+  boundary_guard_frames: 0
+training:
+  enabled: true # User authorized launch only after >30 minutes continuously idle.
+  idle_seconds: 1800
+  epochs: 3
+  lr: 0.00001
+  seed: 20261010
+  mixed_precision: bf16
+  chunk: 1
+  checkpoint_mode: both
+  cpu_threads: 4
+  validation_fraction: 0.1
+  # Full native resolution, 360P embedder, 512 random bits per segment.
+  # Fixed final epoch is evaluated on full test; validation does not choose it.
+  quality_scale: 1.0
+  attack_stage: 3
