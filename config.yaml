@@ -1,0 +1,58 @@
+model:
+  checkpoint: weights/final_weights.pt
+  device: auto                 # auto: use CPU if another CUDA compute process exists
+  chunk_frames: 1
+  cpu_threads: 4
+  cuda_memory_fraction: 0.8   # Explicit CUDA runs cap this process's PyTorch allocator.
+  minimum_available_memory_mb: 2048
+
+scene:
+  detector: adaptive           # Hard cuts with a local motion baseline; no fade detector.
+  threshold: 27.0              # Used only for detector: content.
+  adaptive_threshold: 3.0
+  min_content_val: 15.0
+  window_width: 2
+  min_scene_len: 1             # Detect short shots too; filter AFTER detection.
+  downscale: 2
+
+embedding:
+  min_frames: 50              # Inclusive minimum, after boundary guards.
+  max_frames: 200
+  multiple_per_long_shot: true
+  embed_tail: true            # Retain tails of at least 50 frames.
+  boundary_guard_frames: 0
+  repeat_message: true       # true requires the WHOLE secret to fit one packet.
+  default_encoding: UTF-8
+
+protocol:
+  magic: 0xA73                # 12 bits; encoding occupies the other 4 bits.
+
+extraction:
+  sliding_fallback: true
+  window_lengths: [50, 100, 150, 200]
+  stride_frames: 25
+  boundary_offsets: [-10, -5, 5, 10]
+  max_candidates: 20000
+  min_confirmations: 1         # Overlapping windows are not independent evidence.
+
+output:
+  folder: test_dataset/output # Relative paths resolve against this YAML file.
+  crf: 18
+  preset: fast
+  preserve_audio: true        # Copy audio streams without re-encoding.
+
+testing:
+  valid_folder: test_dataset/valid
+  text: "视频水印 Pipeline test."
+  encoding: UTF-8
+  bits: null                 # e.g. '10101'; overrides text when set.
+  fill_capacity: false       # Test-only: deterministic Data fills all usable packet slots.
+  random_seed: 20261008
+  reencode_crf: 23
+  half_crf: 18
+  negative_control: true
+
+# Additional readable file layers; independent of neural pixel watermark.
+file_watermark:
+  metadata: true  # MP4 vwm_payload tag (plaintext JSON)
+  uuid: true      # Private UUID box, appended without moving media offsets
