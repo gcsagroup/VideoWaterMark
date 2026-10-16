@@ -360,48 +360,37 @@ PSNR比较解码后的原视频与水印视频，覆盖全视频及未修改帧�
 
 ### -219zzTflXE.mp4
 
-[![-219zzTflXE.mp4](test_dataset/output/release_20261015_113145/000_-219zzTflXE/preview.jpg)](test_dataset/output/release_20261015_113145/000_-219zzTflXE/embed/comparison.mp4)
+![-219zzTflXE.mp4](test_dataset/output/-219zzTflXE.mp4)
 
-[MP4](test_dataset/output/release_20261015_113145/000_-219zzTflXE/embed/comparison.mp4)
+[MP4](test_dataset/output/-219zzTflXE.mp4)
 
 ### 009.mp4
 
-[![009.mp4](test_dataset/output/release_20261015_113145/001_009/preview.jpg)](test_dataset/output/release_20261015_113145/001_009/embed/comparison.mp4)
+![009.mp4](test_dataset/output/009.mp4)
 
-[MP4](test_dataset/output/release_20261015_113145/001_009/embed/comparison.mp4)
-
-### 019_r2v_00001_.mp4
-
-[![019_r2v_00001_.mp4](test_dataset/output/release_20261015_113145/002_019_r2v_00001_/preview.jpg)](test_dataset/output/release_20261015_113145/002_019_r2v_00001_/embed/comparison.mp4)
-
-[MP4](test_dataset/output/release_20261015_113145/002_019_r2v_00001_/embed/comparison.mp4)
-
-### 026.mp4
-
-[![026.mp4](test_dataset/output/release_20261015_113145/003_026/preview.jpg)](test_dataset/output/release_20261015_113145/003_026/embed/comparison.mp4)
-
-[MP4](test_dataset/output/release_20261015_113145/003_026/embed/comparison.mp4)
+[MP4](test_dataset/output/009.mp4)
 
 ### 047_t2v_00001_.mp4
 
-[![047_t2v_00001_.mp4](test_dataset/output/release_20261015_113145/004_047_t2v_00001_/preview.jpg)](test_dataset/output/release_20261015_113145/004_047_t2v_00001_/embed/comparison.mp4)
+![009.mp4](test_dataset/output/047_t2v_00001_.mp4)
 
-[MP4](test_dataset/output/release_20261015_113145/004_047_t2v_00001_/embed/comparison.mp4)
+[MP4](test_dataset/output/047_t2v_00001_.mp4)
 
 ### 048_t2v_00001_.mp4
 
-[![048_t2v_00001_.mp4](test_dataset/output/release_20261015_113145/005_048_t2v_00001_/preview.jpg)](test_dataset/output/release_20261015_113145/005_048_t2v_00001_/embed/comparison.mp4)
+![009.mp4](test_dataset/output/048_t2v_00001_.mp4)
 
-[MP4](test_dataset/output/release_20261015_113145/005_048_t2v_00001_/embed/comparison.mp4)
+[MP4](test_dataset/output/048_t2v_00001_.mp4)
 
-### SDR_Animal_01ld.mp4
-
-[![SDR_Animal_01ld.mp4](test_dataset/output/release_20261015_113145/006_SDR_Animal_01ld/preview.jpg)](test_dataset/output/release_20261015_113145/006_SDR_Animal_01ld/embed/comparison.mp4)
-
-[MP4](test_dataset/output/release_20261015_113145/006_SDR_Animal_01ld/embed/comparison.mp4)
 
 ### SDR_Cooking_47s5.mp4
+![009.mp4](test_dataset/output/SDR_Cooking_47s5.mp4)
+[MP4](test_dataset/output/SDR_Cooking_47s5.mp4)
 
-[![SDR_Cooking_47s5.mp4](test_dataset/output/release_20261015_113145/007_SDR_Cooking_47s5/preview.jpg)](test_dataset/output/release_20261015_113145/007_SDR_Cooking_47s5/embed/comparison.mp4)
 
-[MP4](test_dataset/output/release_20261015_113145/007_SDR_Cooking_47s5/embed/comparison.mp4)
+
+
+
+
+
+
