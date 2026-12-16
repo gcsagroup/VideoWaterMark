@@ -35,7 +35,7 @@
 
 ## 網絡架構與嵌入提取
 
-模型由**嵌入網絡與提取網絡**組成。V4在V3骨幹上使用局部消息映射；具體實現見倉庫根目錄`vwm/shot_v4.py`和`vwm/shot_v3.py`。不是將文本直接畫在圖像上，也不是把原始比特網格直接加到畫面。
+模型由**嵌入網絡與提取網絡**組成。V4在V3骨幹上使用局部消息映射；具體實現見倉庫根目錄`vwm/shot_v4.py`。不是將文本直接畫在圖像上，也不是把原始比特網格直接加到畫面。
 
 ```mermaid
 flowchart LR
@@ -80,7 +80,7 @@ flowchart TB
   S1 --> D1
   D1 --> HEAD["Conv3×3 64→3 → upsample / subtract AvgPool31 / tanh"]
   D1 --> AMP["Conv3×3 64→1 → upsample / 0.1 + 0.9 sigmoid"]
-  HEAD --> OUT["0.025 × tanh(raw) × amplitude: B×3×360×640"]
+  HEAD --> OUT["0.075 × tanh(raw) × amplitude: B×3×360×640"]
   AMP --> OUT
  end
 ```
@@ -177,7 +177,8 @@ flowchart TB
 兩個文件層嵌入開關獨立；提取總是檢查兩層，衝突明確報告。`file_layers.json`不計入網絡精度。
 
 ```text
-Pipeline/
+VideoWaterMark/
+  Pipeline/    vwm/
   pipeline.py  run.sh  config.yaml  requirements.txt
   weights/     core/   training/    configs/
   tools/       tests/  docs/        test_dataset/
@@ -187,10 +188,15 @@ Pipeline/
 
 ## 快速開始
 
-依賴Python 3.11+、PyTorch、PyAV/FFmpeg、OpenCV、PySceneDetect和Reed-Solomon。已驗證Linux/CUDA，也支持CPU。安裝前將VWM_BASE_PYTHON設為已有PyTorch環境的Python；依賴見requirements.txt，倉庫根目錄的vwm/必須與Pipeline/並列保留。
+從倉庫根目錄執行，使用 Python 3.11+、GitHub CLI 和一段含至少 50 幀連續鏡頭的影片。可用環境變數 `VWM_BASE_PYTHON` 指定 Python。
+
+目前推理模組根據公開的結構說明和權重重建。歷史測試結果及訓練記錄僅供參考，完整訓練工程及資料未隨倉庫發佈。新實作將殘差係數從 0.025 調至 0.075，編碼前按片段限制擾動。畫面層預設開啟 `protocol.whiten` 均衡位元，提取時兼容兩種格式。對接舊版接收端時應在嵌入前關閉此項，短訊息恢復率可能降低。
+
+預設檔案層可直接讀出訊息。僅測試畫面水印時，將 `file_watermark.metadata` 和 `file_watermark.uuid` 都設為 `false` 後再嵌入。使用 Safetensors 時在子命令前加 `--checkpoint weights/model.safetensors`。
 
 ```bash
-cd Pipeline
+mkdir -p weights
+gh release download Weight -R gcsagroup/VideoWaterMark -p final_weights.pt -D weights
 ./setup.sh
 ./run.sh embed input.mp4 --bits 101001 --comparison --output demo
 ./run.sh extract demo/watermarked.mp4 --output recovered

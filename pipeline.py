@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT.parent))
+sys.path.insert(0,str(ROOT))
 
 from Pipeline.core.common import load_config, new_run, save_json
 
@@ -13,6 +13,7 @@ from Pipeline.core.common import load_config, new_run, save_json
 def main(argv=None):
     parser = argparse.ArgumentParser(description="V4 512-bit shot watermark pipeline")
     parser.add_argument("--config",default=str(ROOT/"config.yaml"))
+    parser.add_argument("--checkpoint", type=Path, help="推理权重路径，覆盖配置文件中的路径")
     parser.add_argument("--device",choices=["auto","cpu","cuda"])
     sub = parser.add_subparsers(dest="command",required=True)
     for command in ("capacity","embed","extract"):
@@ -36,6 +37,8 @@ def main(argv=None):
     p.add_argument("--fill-capacity",action="store_true",help="Use deterministic Data to exercise every packet slot")
     args = parser.parse_args(argv)
     cfg = load_config(args.config)
+    if args.checkpoint:
+        cfg["model"]["checkpoint"] = str(args.checkpoint.expanduser().resolve())
     if args.device:
         cfg["model"]["device"] = args.device
     if args.command == "test" and args.valid:

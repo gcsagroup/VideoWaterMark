@@ -8,7 +8,7 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT.parent))
+sys.path.insert(0,str(ROOT))
 import numpy as np
 
 from Pipeline.core.common import save_json

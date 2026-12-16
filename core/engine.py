@@ -2,6 +2,7 @@ from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 import tempfile
+import hashlib
 
 import numpy as np
 
@@ -10,6 +11,19 @@ from .media import VideoWriter, detect_shots, frames, inspect_video, remux_audio
 from .planning import candidates, capacity, plan_segments
 from .protocol import Protocol, bits_bytes, reassemble
 from .payload_metrics import measure
+
+
+# 可逆位均衡只作用于画面层。固定掩码不提供加密或身份验证。
+MASK = hashlib.sha512(b"GCSA-VideoWaterMark-v4").digest()
+SIGNS = 1.0 - 2.0 * np.unpackbits(np.frombuffer(MASK, dtype=np.uint8)).astype(np.float32)
+
+
+def decode_window(protocol, logits):
+    # 优先兼容原始视频。两种路径都必须通过纠错、CRC 和协议检查。
+    try:
+        return protocol.decode(np.packbits(logits > 0).tobytes())
+    except ValueError:
+        return protocol.decode(np.packbits(logits * SIGNS > 0).tobytes())
 
 
 def analyze(source, cfg):
@@ -74,7 +88,10 @@ def embed_video(source, cfg, runtime, dest, *, text=None, bits=None, encoding=No
                 original = np.stack([f[0] for f in batch])
                 if assignment:
                     print(f"embed frames [{index},{index+count}) packet {assignment['packet_index']+1}/{len(packets)}",flush=True)
-                    marked = runtime.embed(original,coded[assignment["packet_index"]],info["fps"],temporary)
+                    packet = coded[assignment["packet_index"]]
+                    if cfg["protocol"].get("whiten", False):
+                        packet = bytes(a ^ b for a, b in zip(packet, MASK, strict=True))
+                    marked = runtime.embed(original,packet,info["fps"],temporary)
                 else:
                     marked = original
                 for j,(_,pts,tb) in enumerate(batch):
@@ -142,9 +159,8 @@ def extract_video(source,cfg,runtime,dest,diagnostics=None):
             cached[start:start+len(batch)] = runtime.features(np.stack(batch))
         for begin,end,kind in windows:
             logits = runtime.aggregate(cached[begin:end])
-            raw = np.packbits(logits > 0).tobytes()
             try:
-                packet = protocol.decode(raw)
+                packet = decode_window(protocol, logits)
             except ValueError as exc:
                 failures[str(exc)] += 1
                 continue
@@ -163,6 +179,8 @@ def extract_video(source,cfg,runtime,dest,diagnostics=None):
                     raw_diagnostics.append({"start":begin,"end":end,"error":"frame count changed"})
                     continue
                 logits = runtime.aggregate(cached[begin:end])
+                if cfg["protocol"].get("whiten", False):
+                    logits = logits * SIGNS
                 correct = np.unpackbits(np.frombuffer(expected,dtype=np.uint8)).astype(bool)
                 received = logits > 0
                 errors = int(np.count_nonzero(received != correct))

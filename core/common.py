@@ -18,6 +18,8 @@ def load_config(path=None):
     for key in ("metadata", "uuid"):
         if not isinstance(layers.get(key), bool):
             raise ValueError(f"file_watermark.{key} must be a YAML boolean")
+    if not isinstance(cfg["protocol"].get("whiten", False), bool):
+        raise ValueError("protocol.whiten must be a YAML boolean")
     emb, ext = cfg["embedding"], cfg["extraction"]
     if not 2 <= emb["min_frames"] <= emb["max_frames"]:
         raise ValueError("Require 2 <= min_frames <= max_frames")

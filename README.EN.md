@@ -35,7 +35,7 @@ Optional MP4 metadata and private UUID container layers store directly readable 
 
 ## Network architecture, embedding and extraction
 
-The model contains an **embedder and an extractor**. V4 replaces the message mapping in the V3 backbone with a local mapping; see repository-level `vwm/shot_v4.py` and `vwm/shot_v3.py`. It predicts learned residuals, rather than drawing text or directly adding a raw bit grid.
+The model contains an **embedder and an extractor**. V4 replaces the message mapping in the V3 backbone with a local mapping; see repository-level `vwm/shot_v4.py`. It predicts learned residuals, rather than drawing text or directly adding a raw bit grid.
 
 ```mermaid
 flowchart LR
@@ -80,7 +80,7 @@ flowchart TB
   S1 --> D1
   D1 --> HEAD["Conv3×3 64→3 → upsample / subtract AvgPool31 / tanh"]
   D1 --> AMP["Conv3×3 64→1 → upsample / 0.1 + 0.9 sigmoid"]
-  HEAD --> OUT["0.025 × tanh(raw) × amplitude: B×3×360×640"]
+  HEAD --> OUT["0.075 × tanh(raw) × amplitude: B×3×360×640"]
   AMP --> OUT
  end
 ```
@@ -177,7 +177,8 @@ File layers use UTF-8 JSON rather than 512-bit packets: version, message_id, enc
 The two file-layer embedding switches are independent. Extraction always checks both layers and explicitly reports conflicts. `file_layers.json` is not included in neural accuracy.
 
 ```text
-Pipeline/
+VideoWaterMark/
+  Pipeline/    vwm/
   pipeline.py  run.sh  config.yaml  requirements.txt
   weights/     core/   training/    configs/
   tools/       tests/  docs/        test_dataset/
@@ -187,10 +188,15 @@ Pipeline/
 
 ## Quick start
 
-Python 3.11+, PyTorch, PyAV/FFmpeg, OpenCV, PySceneDetect, Reed-Solomon. Linux/CUDA tested; CPU supported. Set `VWM_BASE_PYTHON` to your existing PyTorch Python before running setup. Install dependencies from `requirements.txt`; keep the repository-level `vwm/` package alongside `Pipeline/`.
+Run from the repository root with Python 3.11+, GitHub CLI and a video containing a continuous shot of at least 50 frames. Set `VWM_BASE_PYTHON` to select the interpreter.
+
+The inference modules were reconstructed from the published architecture and weights. Historical benchmarks describe the original pipeline. Full training sources and data are unavailable. The residual coefficient changed from 0.025 to 0.075 with a per-segment distortion limit before encoding. The pixel layer uses `protocol.whiten` by default. Extraction tries both formats. Disable whitening before embedding for older readers, which can reduce short-message recovery.
+
+File layers expose the message in plaintext by default. Set both `file_watermark.metadata` and `file_watermark.uuid` to `false` before embedding for pixel-only tests. For Safetensors, add `--checkpoint weights/model.safetensors` before the subcommand.
 
 ```bash
-cd Pipeline
+mkdir -p weights
+gh release download Weight -R gcsagroup/VideoWaterMark -p final_weights.pt -D weights
 ./setup.sh
 ./run.sh embed input.mp4 --bits 101001 --comparison --output demo
 ./run.sh extract demo/watermarked.mp4 --output recovered

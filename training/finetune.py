@@ -11,7 +11,7 @@ import sys
 import time
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import av
 import yaml
@@ -46,7 +46,7 @@ def validation_count(n, fraction):
 def validate_checkpoint(path):
     import torch
     from vwm.shot_v4 import Watermarker
-    saved = torch.load(path, map_location='cpu', weights_only=False)
+    saved = torch.load(path, map_location='cpu', weights_only=True)
     config = saved['config']
     if config.get('payload') != 512 or config.get('protocol') != 'shot_v4_structured512':
         raise ValueError('Expected fixed 512-bit V4 weights')
@@ -193,7 +193,7 @@ def snapshot(out):
     target.mkdir()
     for p in ROOT.glob('*.py'):
         shutil.copy2(p, target / p.name)
-    for name in ('vwm', 'Pipeline'):
+    for name in ('vwm', 'Pipeline', 'core', 'training'):
         for p in (ROOT / name).rglob('*.py'):
             if any(x in {'.venv', '__pycache__', 'test_dataset'} for x in p.relative_to(ROOT / name).parts):
                 continue
@@ -384,7 +384,7 @@ def train(cfg, manifest, wait, resume=False, start_now=False):
 def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument('mode', choices=['inspect', 'prepare', 'train'])
-    p.add_argument('--config', default=str(ROOT / 'Pipeline/configs/finetune.yaml'))
+    p.add_argument('--config', default=str(ROOT / 'configs/finetune.yaml'))
     p.add_argument('--wait-idle', action='store_true')
     p.add_argument('--resume', action='store_true')
     p.add_argument('--start-now', action='store_true', help='Explicit user-authorized duration override; still checks live idle resources')

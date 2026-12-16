@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 import json
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from Pipeline.core.common import load_config
 from Pipeline.core.model_runtime import Runtime
@@ -12,7 +12,7 @@ from Pipeline.training.finetune import evaluate, sha, dump
 
 def main():
     p=argparse.ArgumentParser(__doc__)
-    p.add_argument('--config', default=str(ROOT/'Pipeline/config.yaml'))
+    p.add_argument('--config', default=str(ROOT/'config.yaml'))
     p.add_argument('--manifest',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
     p.add_argument('--split',choices=['validation','test'],default='test')

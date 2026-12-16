@@ -1,5 +1,6 @@
-"""Inference adapter using the exact training embedding and precision path."""
+"""V4 推理适配器，支持原始检查点和仅含推理参数的 Safetensors。"""
 import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -48,8 +49,16 @@ class Runtime:
         path = Path(cfg["model"]["checkpoint"])
         if not path.is_file():
             raise FileNotFoundError(path)
-        # User-selected trusted project checkpoint includes Python configuration.
-        checkpoint = torch.load(path,map_location="cpu",weights_only=False)
+        if path.suffix == ".safetensors":
+            from safetensors import safe_open
+            with safe_open(str(path), framework="pt", device="cpu") as f:
+                meta = f.metadata() or {}
+                if "config" not in meta:
+                    raise ValueError("权重缺少 V4 推理配置")
+                checkpoint = {"config": json.loads(meta["config"]), "epoch": int(meta["epoch"]),
+                              "model": {k: f.get_tensor(k) for k in f.keys()}}
+        else:
+            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         self.model = Watermarker(checkpoint["config"]).eval()
         self.model.load_state_dict(checkpoint["model"],strict=True)
         if cfg["model"]["chunk_frames"] != self.model.config["chunk"]:

@@ -23,10 +23,9 @@ def run_evaluation(cfg,runtime,dest,sources=None):
     snapshot = dest/"source_snapshot"
     snapshot.mkdir(parents=True,exist_ok=False)
     root = Path(__file__).resolve().parents[1]
-    for folder in ('core', 'training', 'configs', 'tests'):
+    for folder in ('core', 'training', 'configs', 'tests', 'Pipeline', 'vwm'):
         shutil.copytree(root/folder, snapshot/folder, ignore=shutil.ignore_patterns('__pycache__'))
-    shutil.copytree(root.parent/'vwm', snapshot/'vwm', ignore=shutil.ignore_patterns('__pycache__'))
-    for name in ('pipeline.py', 'config.yaml', 'requirements.txt'):
+    for name in ('pipeline.py', 'train_shots.py', 'train_shots_v4.py', 'config.yaml', 'requirements.txt'):
         shutil.copy2(root/name, snapshot/name)
     save_json(snapshot/"effective_config.json",cfg)
     valid = Path(cfg["testing"]["valid_folder"])

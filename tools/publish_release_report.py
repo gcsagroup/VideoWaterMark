@@ -9,7 +9,7 @@ import sys
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent))
+sys.path.insert(0, str(ROOT))
 
 from Pipeline.core.media import frames, inspect_video
 from Pipeline.core.common import save_json

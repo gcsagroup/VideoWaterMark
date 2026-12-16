@@ -1,5 +1,8 @@
-# Install inside the project's existing PyTorch environment (see setup.sh).
+torch>=2.5
+numpy
+av
+opencv-python-headless
 scenedetect==0.6.7.1
 reedsolo==1.7.0
 PyYAML>=6.0,<7
-# torch, numpy, av and cv2 are inherited from the existing model environment.
+safetensors>=0.5

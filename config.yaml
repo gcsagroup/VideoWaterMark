@@ -25,6 +25,7 @@ embedding:
   default_encoding: UTF-8
 
 protocol:
+  whiten: true  # 画面层均衡短消息中的连续零位，旧版接收端可设为 false
   magic: 0xA73                # 12 bits; encoding occupies the other 4 bits.
 
 extraction:
