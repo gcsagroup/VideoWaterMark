@@ -96,9 +96,9 @@ def build(run):
              'PSNR比較解碼後的原影片與浮水印影片，涵蓋整部影片及未修改影格。本次未測時序品質門檻；歷史全量test也未全部通過時序門檻。中繼資料與UUID為明文、無簽章，可被修改或刪除，轉碼後可能遺失；不據此保證真實性或通用強健性。',
              '左側原始，右側實際編碼後的浮水印影片。點擊預覽開啟或下載MP4。GitHub能否內嵌播放取決於託管方式，相對倉庫連結不保證直接播放。')}
     commercial_notice = {
-        'zh-CN': '> **商用前必须取得 GCSA 授权。** 适用范围及申请方式见[商用授权声明](LICENSE.md)。第三方许可另行适用。',
-        'zh-HK': '> **商用前必須取得 GCSA 授權。** 適用範圍及申請方式見[商用授權聲明](LICENSE.md)。第三方授權條款另行適用。',
-        'en': '> **Commercial use requires prior authorization from GCSA.** See the [commercial use notice](LICENSE.md) for scope and contact details. Third-party licenses still apply.',
+        'zh-CN': '> **个人学习、科研等非商业用途可免费使用。商用前必须取得 GCSA 授权。** 适用范围及申请方式见[使用许可](LICENSE.md)。第三方许可另行适用。',
+        'zh-HK': '> **個人學習、科研等非商業用途可免費使用。商用前必須取得 GCSA 授權。** 適用範圍及申請方式見[使用授權](LICENSE.md)。第三方授權條款另行適用。',
+        'en': '> **Free for noncommercial use, including personal study and research. Commercial use requires prior authorization from GCSA.** See the [license](LICENSE.md) for scope and contact details. Third-party licenses still apply.',
     }
     for lang, text in langs.items():
         title,intro,quick,layers,results,gallery,description,random_note,metric_note,limits,video_note=text
