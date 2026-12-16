@@ -4,6 +4,8 @@
 
 > **Free for noncommercial use, including personal study and research. Commercial use requires prior authorization from GCSA.** See the [license](LICENSE.md) for scope and contact details. Third-party licenses still apply.
 
+[Inference weights and example on Hugging Face](https://huggingface.co/GCSA-AiLab/VideoWaterMark) · [model.safetensors](https://huggingface.co/GCSA-AiLab/VideoWaterMark/resolve/main/model.safetensors)
+
 ## Contents
 
 1. [Overview](#overview)

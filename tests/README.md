@@ -9,7 +9,7 @@
 - `summarize_video_evaluation.py`：生成 `REPORT.md` 和 `summary.json`。
 - `core/` 继续提供实际嵌入、提取、媒体和协议实现；旧评估模块保留兼容导入。
 
-从 Pipeline 目录运行，与先前随机303比特测试相同的消息生成方式：
+从仓库根目录运行，沿用随机 303 比特测试的消息生成方式。若使用 [Hugging Face 权重](https://huggingface.co/GCSA-AiLab/VideoWaterMark)，请额外传入 `--checkpoint weights/model.safetensors`。
 
 ```bash
 .venv/bin/python tests/run_video_evaluation.py --config config.yaml --fill-capacity

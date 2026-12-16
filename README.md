@@ -4,6 +4,8 @@
 
 > **个人学习、科研等非商业用途可免费使用。商用前必须取得 GCSA 授权。** 适用范围及申请方式见[使用许可](LICENSE.md)。第三方许可另行适用。
 
+[Hugging Face 推理权重与运行示例](https://huggingface.co/GCSA-AiLab/VideoWaterMark) · [model.safetensors](https://huggingface.co/GCSA-AiLab/VideoWaterMark/resolve/main/model.safetensors)
+
 ## 目录
 
 1. [项目介绍](#overview)
