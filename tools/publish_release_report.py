@@ -95,12 +95,17 @@ def build(run):
              '秘密酬載精度按傳送端已知視窗評分：先嘗試RS糾錯，失敗後評分原始酬載，不因CRC失敗歸零。盲提取整則訊息成功率及檔案層讀取另列。Encoded為H264 CRF18；Reencoded追加CRF23；Half寬高各縮小50%並以CRF18編碼；Half+reencoded再追加CRF23。此口徑不同於訓練張量擾動。',
              'PSNR比較解碼後的原影片與浮水印影片，涵蓋整部影片及未修改影格。本次未測時序品質門檻；歷史全量test也未全部通過時序門檻。中繼資料與UUID為明文、無簽章，可被修改或刪除，轉碼後可能遺失；不據此保證真實性或通用強健性。',
              '左側原始，右側實際編碼後的浮水印影片。點擊預覽開啟或下載MP4。GitHub能否內嵌播放取決於託管方式，相對倉庫連結不保證直接播放。')}
+    commercial_notice = {
+        'zh-CN': '> **商用前必须取得 GCSA 授权。** 适用范围及申请方式见[商用授权声明](LICENSE.md)。第三方许可另行适用。',
+        'zh-HK': '> **商用前必須取得 GCSA 授權。** 適用範圍及申請方式見[商用授權聲明](LICENSE.md)。第三方授權條款另行適用。',
+        'en': '> **Commercial use requires prior authorization from GCSA.** See the [commercial use notice](LICENSE.md) for scope and contact details. Third-party licenses still apply.',
+    }
     for lang, text in langs.items():
         title,intro,quick,layers,results,gallery,description,random_note,metric_note,limits,video_note=text
         dependencies = 'Python 3.11+, PyTorch, PyAV/FFmpeg, OpenCV, PySceneDetect, Reed-Solomon. Linux/CUDA tested; CPU supported. Set `VWM_BASE_PYTHON` to your existing PyTorch Python before running setup. Install dependencies from `requirements.txt`; keep the repository-level `vwm/` package alongside `Pipeline/`.'
         if lang == "zh-CN": dependencies = "依赖Python 3.11+、PyTorch、PyAV/FFmpeg、OpenCV、PySceneDetect和Reed-Solomon。已验证Linux/CUDA，也支持CPU。安装前将VWM_BASE_PYTHON设为已有PyTorch环境的Python；依赖见requirements.txt，仓库根目录的vwm/必须与Pipeline/并列保留。"
         if lang == "zh-HK": dependencies = "依賴Python 3.11+、PyTorch、PyAV/FFmpeg、OpenCV、PySceneDetect與Reed-Solomon。已驗證Linux/CUDA，亦支援CPU。安裝前將VWM_BASE_PYTHON設為既有PyTorch環境的Python；依賴見requirements.txt，倉庫根目錄的vwm/必須與Pipeline/並列保留。"
-        content=f'# {title}\n\n[简体中文](README.zh-CN.md) · [繁體中文（香港）](README.zh-HK.md) · [English](README.md)\n\n## {intro}\n\n{description}\n\n'
+        content=f'# {title}\n\n[简体中文](README.zh-CN.md) · [繁體中文（香港）](README.zh-HK.md) · [English](README.md)\n\n{commercial_notice[lang]}\n\n## {intro}\n\n{description}\n\n'
         intro_start = content.index('## ')
         architecture = (ROOT/f'docs/architecture.{lang}.md').read_text(encoding='utf-8')
         content = content[:intro_start] + architecture + content[intro_start:]

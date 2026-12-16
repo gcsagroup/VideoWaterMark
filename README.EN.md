@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-HK.md) · [English](README.EN.md)
 
+> **Commercial use requires prior authorization from GCSA.** See the [commercial use notice](LICENSE.md) for scope and contact details. Third-party licenses still apply.
+
 ## Contents
 
 1. [Overview](#overview)

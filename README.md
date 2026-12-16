@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-HK.md) · [English](README.EN.md)
 
+> **商用前必须取得 GCSA 授权。** 适用范围及申请方式见[商用授权声明](LICENSE.md)。第三方许可另行适用。
+
 ## 目录
 
 1. [项目介绍](#overview)
